@@ -101,6 +101,33 @@
     </section>
   </main>
 
+  <!-- Video Preview Modal -->
+  <div id="videoModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div id="videoModalSub" class="modal-sub"></div>
+          <h3 id="videoModalTitle" class="modal-title"></h3>
+        </div>
+        <button id="closeVideoModalBtn" type="button" class="modal-close" aria-label="ปิดหน้าต่างวิดีโอ">×</button>
+      </div>
+      <div class="modal-player-wrap">
+        <iframe id="videoFrame" title="ตัวอย่างคลิปวิดีโอหลักสูตร" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-nav">
+          <button id="prevClipBtn" type="button" class="btn btn-ghost">← คลิปก่อนหน้า</button>
+          <span id="clipCounter" class="clip-counter"></span>
+          <button id="nextClipBtn" type="button" class="btn btn-ghost">คลิปถัดไป →</button>
+        </div>
+        <div class="modal-actions">
+          <a id="openChapterDriveBtn" class="btn btn-ghost" href="#" target="_blank" rel="noopener noreferrer">เปิดโฟลเดอร์บทนี้ ↗</a>
+          <a id="openClipDriveBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">เปิดไฟล์ใน Google Drive ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer class="footer">
     <div class="container footer-inner">
       <div>

@@ -7,8 +7,48 @@
     level: "all",
     query: "",
     matrixMode: false,
-    theme: localStorage.getItem("etc_theme") || "light"
+    theme: localStorage.getItem("etc_theme") || "light",
+    modalContext: null
   };
+
+  // Lookup map so any clip click can open the inline video player with prev/next
+  const chapterLookup = new Map();
+  DATA.courses.forEach(c => {
+    c.levels.forEach(lv => {
+      lv.chapters.forEach(ch => {
+        chapterLookup.set(ch.id, { course: c, level: lv, chapter: ch });
+      });
+    });
+  });
+
+  function openVideoModal(chapterId, clipIdx) {
+    const entry = chapterLookup.get(chapterId);
+    if (!entry) return;
+    const clip = entry.chapter.clips[clipIdx];
+    if (!clip) return;
+
+    state.modalContext = { chapterId, clipIdx };
+    const modal = document.getElementById("videoModal");
+    document.getElementById("videoModalSub").textContent =
+      `${entry.course.shortTh} • ${entry.level.labelTh} • ${entry.chapter.title}`;
+    document.getElementById("videoModalTitle").textContent = clip.name;
+    document.getElementById("videoFrame").src = clip.previewUrl;
+    document.getElementById("openClipDriveBtn").href = clip.viewUrl;
+    document.getElementById("openChapterDriveBtn").href = entry.chapter.driveUrl;
+    document.getElementById("clipCounter").textContent =
+      `คลิป ${clipIdx + 1} / ${entry.chapter.clips.length} (${formatSize(clip.sizeMB)})`;
+
+    document.getElementById("prevClipBtn").disabled = clipIdx <= 0;
+    document.getElementById("nextClipBtn").disabled = clipIdx >= entry.chapter.clips.length - 1;
+    modal.hidden = false;
+  }
+
+  function closeVideoModal() {
+    const modal = document.getElementById("videoModal");
+    modal.hidden = true;
+    document.getElementById("videoFrame").src = "";
+    state.modalContext = null;
+  }
 
   // Read initial hash (#course=coach&level=advanced)
   function parseHash() {
@@ -107,13 +147,17 @@
   }
 
   function renderChapterCard(ch, courseDriveUrl, levelKey, levelLabel, courseShort) {
-    const clipsHtml = ch.clips.map(cl => `
+    const chapterDrive = ch.driveUrl || courseDriveUrl;
+    const clipsHtml = ch.clips.map((cl, idx) => `
       <div class="clip-row">
-        <div class="clip-name">
-          <svg class="clip-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <button type="button" class="clip-play-btn" data-chapter-id="${ch.id}" data-clip-idx="${idx}" title="คลิกเพื่อเล่นวิดีโอทันที">
+          <svg class="clip-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           <span>${escapeHtml(cl.name)}</span>
+        </button>
+        <div class="clip-actions">
+          <span class="clip-size">${formatSize(cl.sizeMB)}</span>
+          <a class="clip-open-link" href="${cl.viewUrl}" target="_blank" rel="noopener noreferrer" title="เปิดไฟล์นี้ใน Google Drive">เปิด Drive ↗</a>
         </div>
-        <span class="clip-size">${formatSize(cl.sizeMB)}</span>
       </div>
     `).join("");
 
@@ -138,8 +182,8 @@
         <div class="clips-list">
           ${clipsHtml}
           <div class="clips-footer">
-            <a class="btn btn-ghost" href="${courseDriveUrl}" target="_blank" rel="noopener noreferrer">
-              เปิดโฟลเดอร์วิดีโอใน Google Drive ↗
+            <a class="btn btn-ghost" href="${chapterDrive}" target="_blank" rel="noopener noreferrer">
+              เปิดโฟลเดอร์บทนี้ใน Google Drive ↗
             </a>
           </div>
         </div>
@@ -153,6 +197,11 @@
         const card = btn.closest(".chapter-card");
         const isOpen = card.classList.toggle("open");
         btn.setAttribute("aria-expanded", String(isOpen));
+      });
+    });
+    root.querySelectorAll(".clip-play-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        openVideoModal(btn.dataset.chapterId, Number(btn.dataset.clipIdx));
       });
     });
   }
@@ -214,6 +263,7 @@
             <span class="level-stat-chip">${lv.chapterCount} บทเรียน</span>
             <span class="level-stat-chip">${lv.clipCount} คลิป (${lv.totalSizeGB} GB)</span>
             <span class="level-stat-chip">ข้อสอบ ${lv.examCount} ข้อ</span>
+            <a class="clip-open-link" href="${lv.driveUrl}" target="_blank" rel="noopener noreferrer">โฟลเดอร์ระดับนี้ ↗</a>
           </div>
         </div>
         <div class="chapters-grid">
@@ -387,6 +437,27 @@
     state.theme = state.theme === "dark" ? "light" : "dark";
     localStorage.setItem("etc_theme", state.theme);
     applyTheme();
+  });
+
+  // Video modal events
+  document.getElementById("closeVideoModalBtn").addEventListener("click", closeVideoModal);
+  document.getElementById("videoModal").addEventListener("click", e => {
+    if (e.target.id === "videoModal") closeVideoModal();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !document.getElementById("videoModal").hidden) closeVideoModal();
+  });
+  document.getElementById("prevClipBtn").addEventListener("click", () => {
+    if (state.modalContext && state.modalContext.clipIdx > 0) {
+      openVideoModal(state.modalContext.chapterId, state.modalContext.clipIdx - 1);
+    }
+  });
+  document.getElementById("nextClipBtn").addEventListener("click", () => {
+    if (!state.modalContext) return;
+    const entry = chapterLookup.get(state.modalContext.chapterId);
+    if (entry && state.modalContext.clipIdx < entry.chapter.clips.length - 1) {
+      openVideoModal(state.modalContext.chapterId, state.modalContext.clipIdx + 1);
+    }
   });
 
   // Init
