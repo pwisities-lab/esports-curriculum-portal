@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบนำเสนอหลักสูตรอาชีพอีสปอร์ต 5 หลักสูตร (MASTER EDIT) — TESF × กองทุนพัฒนาดิจิทัลฯ</title>
+  <meta name="description" content="ระบบนำเสนอเนื้อหาและสื่อวิดีโอหลักสูตรวิชาชีพกีฬาอีสปอร์ต 5 หลักสูตร แยกตาม 3 ระดับสมรรถนะ (เบื้องต้น กลาง สูง) รวม 87 บทเรียน 358 คลิป โดยสมาคมกีฬาอีสปอร์ตแห่งประเทศไทย (TESF) และกองทุนพัฒนาดิจิทัลเพื่อเศรษฐกิจและสังคม" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">ETC</span>
+        <div>
+          <div class="brand-title">TESF × DE Fund Curriculum Portal</div>
+          <div class="brand-sub">ระบบนำเสนอเนื้อหาหลักสูตร 5 อาชีพอีสปอร์ต (MASTER EDIT)</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="viewMatrixBtn" class="btn btn-ghost" type="button" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>ตารางภาพรวม 5 หลักสูตร</span>
+        </button>
+        <button id="themeToggleBtn" class="btn btn-ghost" type="button" aria-label="สลับโหมดสีหน้าจอ">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="themeLabel">โหมดมืด</span>
+        </button>
+        <a id="masterDriveLink" class="btn btn-primary" href="https://drive.google.com/drive/folders/1BoRfUtSy4J3LhjkmDyZjWg9khtcn_bIn" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>เปิด MASTER EDIT</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">สัญญาเลขที่ กท 2 001/66 &nbsp;•&nbsp; สมาคมกีฬาอีสปอร์ตแห่งประเทศไทย (TESF) × กองทุนพัฒนาดิจิทัลฯ (สดช.)</div>
+          <h1>คลังหลักสูตรวิชาชีพกีฬาอีสปอร์ต<br /><span class="accent-text">5 อาชีพมาตรฐานสากล แยกตาม 3 ระดับ</span></h1>
+          <p class="hero-desc">
+            โครงการพัฒนาสมรรถนะบุคลากรดิจิทัลทางด้านอีสปอร์ตให้พร้อมเข้าสู่อุตสาหกรรมเติบโตไวของประเทศไทย
+            (Thailand e-Sports Digital Competency to Professional Games Industries)
+            รวบรวมโครงสร้างบทเรียน สื่อวิดีโอ Master Edit ครบทุกตอน และเกณฑ์วัดสมรรถนะระดับเบื้องต้น กลาง และสูง
+          </p>
+          <div class="hero-links">
+            <a id="ebookLink" class="btn btn-outline" href="https://bit.ly/defund-ebook" target="_blank" rel="noopener noreferrer">
+              คู่มือ E-Book (93 บทเรียน)
+            </a>
+            <a id="examLink" class="btn btn-outline" href="https://drive.google.com/drive/folders/1ans47AZy599c_qQzYIKZDuqj_d7EPeJ6" target="_blank" rel="noopener noreferrer">
+              เล่มแบบทดสอบสมรรถนะ
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stats" id="heroStats" aria-label="สถิติภาพรวมหลักสูตร"></div>
+      </div>
+    </section>
+
+    <section class="controls-bar">
+      <div class="container">
+        <div class="course-tabs" id="courseTabs" role="tablist" aria-label="เลือกหลักสูตรวิชาชีพ"></div>
+
+        <div class="toolbar">
+          <div class="level-pills" id="levelPills" role="group" aria-label="กรองตามระดับสมรรถนะ">
+            <button type="button" class="pill active" data-level="all">ทุกระดับ</button>
+            <button type="button" class="pill" data-level="basic">ระดับเบื้องต้น</button>
+            <button type="button" class="pill" data-level="intermediate">ระดับกลาง</button>
+            <button type="button" class="pill" data-level="advanced">ระดับสูง</button>
+          </div>
+
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="searchInput" type="search" placeholder="ค้นหาชื่อบทเรียนหรือคลิปข้ามทั้ง 5 หลักสูตร (เช่น กลยุทธ์, จิตวิทยา, สปอนเซอร์)..." aria-label="ค้นหาบทเรียนและคลิปวิดีโอ" />
+            <button id="clearSearchBtn" type="button" class="clear-btn" hidden aria-label="ล้างคำค้นหา">×</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-area">
+      <div class="container">
+        <!-- Matrix Executive Overview -->
+        <div id="matrixView" hidden></div>
+
+        <!-- Global Search Results -->
+        <div id="searchResultsView" hidden></div>
+
+        <!-- Single Course View -->
+        <div id="courseView">
+          <div id="courseHeaderCard" class="course-overview"></div>
+          <div id="levelsContainer" class="levels-stack"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>สมาคมกีฬาอีสปอร์ตแห่งประเทศไทย (TESF)</strong> — สนับสนุนโดย กองทุนพัฒนาดิจิทัลเพื่อเศรษฐกิจและสังคม (สดช.)
+      </div>
+      <div class="footer-note">
+        อ้างอิงโครงสร้างไฟล์จริงจากโฟลเดอร์ Google Drive <code>MASTER EDIT</code> และรายงานฉบับสมบูรณ์ (Final Report ฉบับแก้ไขครั้งที่ 7)
+      </div>
+    </div>
+  </footer>
+
+  <script src="curriculum.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
